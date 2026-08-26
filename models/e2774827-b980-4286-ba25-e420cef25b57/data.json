@@ -1,0 +1,1168 @@
+{
+  "model_name": "UnderHoodSysFctlArchDesign",
+  "generated_at": "2026-08-26 19:17:16",
+  "description": "",
+  "profiles": [
+    "SystemArchitecture"
+  ],
+  "architecture": {
+    "name": "UnderHoodSysFctlArchDesign",
+    "components": [
+      {
+        "name": "Change Log",
+        "is_composite": true,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "Change Log",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "PCAN output for HW",
+        "is_composite": true,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "PCAN output for HW",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.1 - Withstand Underhood Environment",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.1 - Withstand Underhood Environment",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.10 - Meet Vehicle Serviceability Requirements",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.10 - Meet Vehicle Serviceability Requirements",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.11 - Meet Component Accessibility Requirements",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.11 - Meet Component Accessibility Requirements",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.12 - Meet Audible Noise Requirements",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.12 - Meet Audible Noise Requirements",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.13 - Meet Vibration Requirements",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.13 - Meet Vibration Requirements",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.14 - Provide Angle or Position Overlay and Override Command Processing",
+        "is_composite": false,
+        "description": "",
+        "ports": [
+          {
+            "name": "DriverIntentInterfaceAngle",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "ExternalTargetSteeringBarPositionOffset",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarPositionOverlay",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarPositionOverlayPlausibility",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarPositionOverride",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarPositionOverridePlausibility",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "VehicleSpeed",
+            "direction": "Input",
+            "type": ""
+          }
+        ],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.14 - Provide Angle or Position Overlay and Override Command Processing",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.15 - Provide Torque Overlay and Override Command Processing",
+        "is_composite": false,
+        "description": "",
+        "ports": [
+          {
+            "name": "ExternalSteeringBarTorqueCommand",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarTorqueOverlay",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarTorqueOverlayPlausibility",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarTorqueOverride",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarTorqueOverridePlausibility",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "VehicleSpeed",
+            "direction": "Input",
+            "type": ""
+          }
+        ],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.15 - Provide Torque Overlay and Override Command Processing",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.16 - Detect System Failures",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.16 - Detect System Failures",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.17 - Respond to System Failures",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.17 - Respond to System Failures",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.18 - Provide RWA System Status",
+        "is_composite": false,
+        "description": "",
+        "ports": [
+          {
+            "name": "ActuatorHealthStateHwa",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "ActuatorHealthStateRwa",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "ChannelHealthStatusHwaToRwa",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "ChannelHealthStatusRwaToHwa",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "HWASystemPerformanceCapability",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "RWAFrictionEstimate",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "RWAMotorCapability",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "RWAPerformanceCapability",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "RWAThermalCapability",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "SbwDegradationStateModeFromHwa",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "SbwDegradationStateModeRwa",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "SelectedControlChannelPriorityHwa",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "SelectedControlChannelPriorityRwa",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarPositionPlausibility",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarTargetPosition",
+            "direction": "Input",
+            "type": ""
+          }
+        ],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.18 - Provide RWA System Status",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.19 Transfer Force And Motion To Lateral Motion Interface ",
+        "is_composite": false,
+        "description": "",
+        "ports": [
+          {
+            "name": "DisplacementAndForce",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "RWAFrictionEstimate",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "RackDisplacementForce",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "RoadForce",
+            "direction": "Input",
+            "type": ""
+          }
+        ],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.19 Transfer Force And Motion To Lateral Motion Interface ",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.2 - Provide Crash Energy Management",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.2 - Provide Crash Energy Management",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.20 - Monitor Steering Bar Position ",
+        "is_composite": false,
+        "description": "",
+        "ports": [
+          {
+            "name": "BackupSensorDriverIntentInterfaceAngularPosition",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "BackupSensorDriverIntentInterfaceAngularPositionPlausibility",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "ControlChannelStatus",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "Displacement",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "MotorAngle",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "SelectedSteeringBarPositionSourceConfidence",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarPosition",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarPositionPlausibility",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarVelocity",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "VehYawrate",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "VehicleSpeed",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "WSS_FL",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "WSS_FR",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "WSS_RL",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "WSS_RR",
+            "direction": "Input",
+            "type": ""
+          }
+        ],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.20 - Monitor Steering Bar Position ",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.21 - Calculate And Update System Parameters",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.21 - Calculate And Update System Parameters",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.22 - Provide Motor Torque Command",
+        "is_composite": false,
+        "description": "",
+        "ports": [
+          {
+            "name": "InstantaneousCFactor",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "MotorTorqueCommand",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "RWAPerformanceCapability",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarPosition",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarTargetPositionPlausibility",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarTorqueOverlayPlausibility",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarTorqueOverride",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarTorqueOverridePlausibility",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarVelocity",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "TargetSteeringBarPosition",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "TargetSteeringBarTorqueOverlay",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "VehicleSpeed",
+            "direction": "Input",
+            "type": ""
+          }
+        ],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.22 - Provide Motor Torque Command",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.23 - Send And Receive Communication To And From Interfacing Systems",
+        "is_composite": false,
+        "description": "",
+        "ports": [
+          {
+            "name": "IMC_InternalCriticalSignals",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "IMC_InternalNonCriticalsignals",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "IMC_ToECU2_InternalCriticalSignals",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "IMC_ToECU2_InternalNonCriticalsignals",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "PCAN_HwaToRwa_CriticalMessages",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "PCAN_HwaToRwa_CriticalSignals",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "PCAN_HwaToRwa_NonCriticalMessages",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "PCAN_HwaToRwa_NonCriticalSignals",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "PCAN_RwaToHwa_CriticalMessages",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "PCAN_RwaToHwa_CriticalSignals",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "PCAN_RwaToHwa_NonCriticalMessages",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "PCAN_RwaToHwa_NonCriticalSignals",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "PwrSplytoCommunication",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "VehCAN_RwaToVehicle",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "VehCAN_VehicleToRwa",
+            "direction": "Input",
+            "type": ""
+          }
+        ],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.23 - Send And Receive Communication To And From Interfacing Systems",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.24 - Generate Actuation Torque For Steering Bar ",
+        "is_composite": false,
+        "description": "",
+        "ports": [
+          {
+            "name": "GeneratedSystemTorque",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "MeasuredMotorCurrent",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "MotorAngle",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "MotorTorqueCommand",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "PwrSplytoElecElectroMechComponents",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "RWAMotorCapability",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "RWAThermalCapability",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "VehiclePowerSupplyStatus",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "VehicleSpeed",
+            "direction": "Input",
+            "type": ""
+          }
+        ],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.24 - Generate Actuation Torque For Steering Bar ",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.25 - Monitor and Estimate Steering Bar Force",
+        "is_composite": false,
+        "description": "",
+        "ports": [
+          {
+            "name": "EstimatedSteeringBarForce",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "MeasuredMotorCurrent",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "MotorAngle",
+            "direction": "Input",
+            "type": ""
+          }
+        ],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.25 - Monitor and Estimate Steering Bar Force",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.26 - Provide Steering Bar Target Position",
+        "is_composite": false,
+        "description": "",
+        "ports": [
+          {
+            "name": "ControlChannelStatus",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "DriverIntentInterfaceAngle",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "DynamicMisalignmentOffsetForDriverIntentInterfaceAngle",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "DynamicMisalignmentOffsetForSteeringBarTargetPosition",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "InstantaneousCFactor",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "MisalignmentError",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "RWAMisalignmentErrorVehicleNotification",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "RWAPerformanceCapability",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "RWASynchronizationErrorVehicleNotification",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarPosition",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarPositionOverlay",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarPositionOverlayPlausibility",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarPositionOverride",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarPositionOverridePlausibility",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarPositionPlausibility",
+            "direction": "Input",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarTargetPosition",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarTargetPositionPlausibility",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "SteeringBarTargetPositioninDriverIntentInterfaceCoordinates",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "VehicleSpeed",
+            "direction": "Input",
+            "type": ""
+          }
+        ],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.26 - Provide Steering Bar Target Position",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.27 - Support System Development And Validation",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.27 - Support System Development And Validation",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.28 - Provide Transition Behavior For System",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.28 - Provide Transition Behavior For System",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.29 - Comply With Region Of Sale Standards",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.29 - Comply With Region Of Sale Standards",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.3 - Meet Safety Goals",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.3 - Meet Safety Goals",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.30 - Comply With Region Of Sale Government Regulation",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.30 - Comply With Region Of Sale Government Regulation",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.31 - Meet Specified Appearance Parameters",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.31 - Meet Specified Appearance Parameters",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.32 - Meet Specified Quality Metrics",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.32 - Meet Specified Quality Metrics",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.33 - Provide Manufacturing Software Services",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.33 - Provide Manufacturing Software Services",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.34 - Provide Mechanical Features To Aid Assembly",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.34 - Provide Mechanical Features To Aid Assembly",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.35 - Provide Traceability",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.35 - Provide Traceability",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.36 - Meet Installation Requirements",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.36 - Meet Installation Requirements",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.37 - Provide Steering Bar Offset Modifier",
+        "is_composite": false,
+        "description": "",
+        "ports": [
+          {
+            "name": "DynamicMisalignmentOffsetForSteeringBarTargetPosition",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "MisalignmentError",
+            "direction": "Input",
+            "type": ""
+          }
+        ],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.37 - Provide Steering Bar Offset Modifier",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.38 - Provide Driver Intent Interface Offset Modifier",
+        "is_composite": false,
+        "description": "",
+        "ports": [
+          {
+            "name": "DynamicMisalignmentOffsetForDriverIntentInterfaceAngle",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "MisalignmentError",
+            "direction": "Input",
+            "type": ""
+          }
+        ],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.38 - Provide Driver Intent Interface Offset Modifier",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.39 - Provide Personality Switching Capability",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.39 - Provide Personality Switching Capability",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.4 - Transfer Force And Motion Between Powerpack And Mechanical Steering Bar",
+        "is_composite": false,
+        "description": "",
+        "ports": [
+          {
+            "name": "RackDisplacementForce",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "SystemMotorTorque",
+            "direction": "Input",
+            "type": ""
+          }
+        ],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.4 - Transfer Force And Motion Between Powerpack And Mechanical Steering Bar",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.41- Process Backup Driver Intent Interface Angular Position",
+        "is_composite": false,
+        "description": "",
+        "ports": [
+          {
+            "name": "BackupSensorDriverIntentInterfaceAngularPosition",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "BackupSensorDriverIntentInterfaceAngularPositionPlausibility",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "BackupSensorDriverIntentInterfaceAngularPositionRaw",
+            "direction": "Input",
+            "type": ""
+          }
+        ],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.41- Process Backup Driver Intent Interface Angular Position",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.42- Provide Knuckle Mounting Interface",
+        "is_composite": true,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.42- Provide Knuckle Mounting Interface",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.5 - Meet System Availability Criteria",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.5 - Meet System Availability Criteria",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.6 - Meet Structural Integrity Requirements",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.6 - Meet Structural Integrity Requirements",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.7 - Meet Tamper Resistance Requirements",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.7 - Meet Tamper Resistance Requirements",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.8 - Provide Vehicle Electrical Input And Output Capability",
+        "is_composite": false,
+        "description": "",
+        "ports": [
+          {
+            "name": "PwrSplytoCommunication",
+            "direction": "Output",
+            "type": ""
+          },
+          {
+            "name": "PwrSplytoElecElectroMechComponents",
+            "direction": "Output",
+            "type": ""
+          }
+        ],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.8 - Provide Vehicle Electrical Input And Output Capability",
+          "components": [],
+          "connections": []
+        }
+      },
+      {
+        "name": "RWA2.9 - Meet Specified EMC Requirements",
+        "is_composite": false,
+        "description": "",
+        "ports": [],
+        "stereotypes": [],
+        "properties": {},
+        "sub_architecture": {
+          "name": "RWA2.9 - Meet Specified EMC Requirements",
+          "components": [],
+          "connections": []
+        }
+      }
+    ],
+    "connections": []
+  }
+}

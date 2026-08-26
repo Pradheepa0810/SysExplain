@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<script>
+  /* FOUC guard – apply saved theme before first paint to avoid flash */
+  (function() {
+    try { if (localStorage.getItem('darkMode') === 'true') document.documentElement.setAttribute('data-theme','dark'); } catch(e) {}
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SysExplain</title>
+<link rel="stylesheet" href="/static/style.css"/>
+<script src="https://cdn.jsdelivr.net/npm/marked@9/marked.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js" defer></script>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'loose' });
+  window.__mermaid = mermaid;
+  window.__mermaidReady = true;
+</script>
+</head>
+<body>
+
+<!-- ════════════ SPLASH SCREEN ════════════ -->
+<div id="splash-screen" aria-hidden="true">
+  <img src="/static/images/SysExplain.png" alt="SysExplain – Making SysML Models Clear" class="splash-img"/>
+  <p class="splash-hint">Click anywhere to continue</p>
+</div>
+
+<!-- ════════════ MODALS ════════════ -->
+
+<!-- Settings -->
+<div id="modal-settings" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Settings" hidden>
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>Settings</h2>
+      <button class="icon-btn" onclick="closeModal('modal-settings')" aria-label="Close settings">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-hint">Keys are saved to <code>.env</code> on the server — never stored in the browser.</p>
+
+      <label class="field-label">LLM Provider</label>
+      <div class="provider-tabs" role="tablist">
+        <button class="tab-btn active" data-provider="openai" onclick="selectProvider(this)" role="tab">OpenAI</button>
+        <button class="tab-btn" data-provider="anthropic" onclick="selectProvider(this)" role="tab">Anthropic</button>
+      </div>
+
+      <div id="panel-openai" class="provider-panel">
+        <label class="field-label" for="inp-openai-key">OpenAI API Key</label>
+        <input id="inp-openai-key" type="password" class="text-input" placeholder="sk-…" autocomplete="off"
+               aria-describedby="openai-status"/>
+        <div id="openai-status" class="key-status"></div>
+        <label class="field-label" for="sel-openai-model">Model</label>
+        <select id="sel-openai-model" class="text-input">
+          <option value="gpt-4o" selected>gpt-4o</option>
+          <option value="gpt-4o-mini">gpt-4o-mini</option>
+          <option value="gpt-4-turbo">gpt-4-turbo</option>
+        </select>
+      </div>
+
+      <div id="panel-anthropic" class="provider-panel" hidden>
+        <label class="field-label" for="inp-anthropic-key">Anthropic API Key</label>
+        <input id="inp-anthropic-key" type="password" class="text-input" placeholder="sk-ant-…" autocomplete="off"
+               aria-describedby="anthropic-status"/>
+        <div id="anthropic-status" class="key-status"></div>
+        <label class="field-label" for="sel-anthropic-model">Model</label>
+        <select id="sel-anthropic-model" class="text-input">
+          <option value="claude-opus-4-5" selected>claude-opus-4-5</option>
+          <option value="claude-sonnet-4-5">claude-sonnet-4-5</option>
+          <option value="claude-haiku-3-5">claude-haiku-3-5</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('modal-settings')">Cancel</button>
+      <button class="btn-primary" onclick="saveSettings()">Save keys</button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ════════════ APP SHELL ════════════ -->
+<div id="app">
+
+  <!-- HEADER -->
+  <header id="app-header" role="banner">
+    <div class="hdr-left">
+      <button id="hamburger-btn" class="hdr-btn hamburger-btn" onclick="toggleMobileSidebar()"
+              aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">Menu</button>
+      <img src="/static/images/SysExplain_Logo.png" alt="SysExplain" class="logo-icon" aria-hidden="true"/>
+      <span class="app-title">SysExplain</span>
+      <div class="model-picker-wrap">
+        <select id="model-picker" class="model-picker" aria-label="Active model"
+                onchange="switchModel(this.value)">
+          <option value="">— upload a model —</option>
+        </select>
+      </div>
+    </div>
+    <div class="hdr-center">
+      <div class="search-wrap" role="search">
+        <input id="search-input" type="search" placeholder="Filter components…"
+               aria-label="Filter components" oninput="handleSearch(this.value)"/>
+        <select id="asil-filter" aria-label="Filter by ASIL" onchange="handleAsilFilter(this.value)">
+          <option value="">All ASIL</option>
+          <option value="A">ASIL-A</option>
+          <option value="B">ASIL-B</option>
+          <option value="C">ASIL-C</option>
+          <option value="D">ASIL-D</option>
+        </select>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <div class="export-menu-wrap">
+        <button class="hdr-btn" id="export-menu-btn" onclick="toggleExportMenu()"
+                aria-haspopup="true" aria-expanded="false" aria-controls="export-menu">
+          Export ▾
+        </button>
+        <div id="export-menu" class="dropdown-menu" hidden role="menu">
+          <div class="export-scope">
+            <div class="export-scope-title">Print / PDF scope</div>
+            <label class="scope-check"><input type="checkbox" id="scope-summary"    checked onchange="togglePrintScope('sec-summary',this.checked)">  Executive Summary</label>
+            <label class="scope-check"><input type="checkbox" id="scope-diagram"   checked onchange="togglePrintScope('sec-diagram',this.checked)">  Architecture Diagram</label>
+            <label class="scope-check"><input type="checkbox" id="scope-components" checked onchange="togglePrintScope('sec-components',this.checked)">  Components</label>
+            <label class="scope-check"><input type="checkbox" id="scope-connections" checked onchange="togglePrintScope('sec-connections',this.checked)">  Connections</label>
+          </div>
+          <hr/>
+          <button role="menuitem" onclick="exportAction('json')">Download JSON</button>
+          <button role="menuitem" onclick="exportAction('csv')">Download CSV (connections)</button>
+          <button role="menuitem" onclick="exportAction('markdown')">Download Markdown report</button>
+          <button role="menuitem" onclick="exportAction('pdf-server')">Generate PDF (server)</button>
+          <hr/>
+          <button role="menuitem" onclick="window.print()">Browser print to PDF</button>
+        </div>
+      </div>
+      <button class="hdr-btn" id="chat-toggle" onclick="toggleChat()"
+              aria-pressed="false" aria-controls="chat-panel">Chat</button>
+      <button class="hdr-btn" onclick="openModal('modal-settings')" aria-label="Settings">Settings</button>
+      <button class="hdr-btn icon-only" id="theme-btn" onclick="toggleTheme()"
+              aria-label="Toggle dark mode" title="Toggle dark mode">Dark</button>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <div id="app-body">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" aria-label="Navigation">
+      <div class="sidebar-section-title">Library</div>
+      <div id="model-library"></div>
+
+      <div class="sidebar-section-title" id="nav-title" hidden>Navigation</div>
+      <nav id="report-nav" aria-label="Report sections" hidden>
+        <a class="nav-item" onclick="jumpTo('sec-summary')" role="link" tabindex="0">Summary</a>
+        <a class="nav-item" onclick="jumpTo('sec-diagram')" role="link" tabindex="0">Architecture</a>
+        <a class="nav-item" onclick="jumpTo('sec-components')" role="link" tabindex="0">Components</a>
+        <a class="nav-item" onclick="jumpTo('sec-connections')" role="link" tabindex="0">Connections</a>
+      </nav>
+      <div class="sidebar-section-title" id="comp-nav-title" hidden>Components</div>
+      <div id="comp-nav" hidden></div>
+    </aside>
+
+    <!-- MAIN -->
+    <main id="main" role="main">
+
+      <!-- Upload zone (shown when no model active) -->
+      <div id="upload-zone" aria-label="Upload model">
+        <div id="dropzone" class="dropzone"
+             ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)"
+             role="region" aria-label="Drag and drop zone">
+          <div class="dz-upload-icon" aria-hidden="true"></div>
+          <h2 class="dz-title">Upload your System Composer model</h2>
+          <p class="dz-subtitle">Drag &amp; drop here, or click to browse</p>
+          <div class="dz-types">
+            <span class="type-pill">
+              <strong>.slx / .slxp</strong> — requires MATLAB on the server
+            </span>
+            <span class="type-pill">
+              <strong>.json</strong> — pre-extracted, renders instantly
+            </span>
+          </div>
+          <button class="btn-primary" onclick="document.getElementById('file-input').click()">
+            Browse files
+          </button>
+          <input id="file-input" type="file" accept=".slx,.slxp,.json" hidden
+                 onchange="onFileSelected(event)" aria-label="Select model file"/>
+        </div>
+        <!-- Progress bar (shown during MATLAB extraction) -->
+        <div id="extraction-progress" class="extraction-card" hidden aria-live="polite">
+          <div class="ext-header">
+            <span class="css-spinner" aria-hidden="true"></span>
+            <span id="ext-model-name" class="ext-title"></span>
+          </div>
+          <div class="progress-bar-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+               aria-valuenow="0" id="progress-bar-region">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+          <div id="ext-status-msg" class="ext-msg"></div>
+        </div>
+      </div>
+
+      <!-- Report (shown when model is loaded) -->
+      <div id="report" hidden aria-live="polite">
+
+        <!-- Skeleton while loading -->
+        <div id="report-skeleton" class="skeleton-wrap" aria-label="Loading report" hidden>
+          <div class="skeleton skel-card"></div>
+          <div class="skeleton skel-diagram"></div>
+          <div class="skeleton skel-card"></div>
+          <div class="skeleton skel-card"></div>
+        </div>
+
+        <!-- Summary -->
+        <section id="sec-summary" class="report-section" aria-labelledby="summary-heading">
+          <div class="summary-card">
+            <div class="summary-inner">
+              <h1 id="summary-heading" class="summary-title"></h1>
+              <p id="summary-desc" class="summary-desc"></p>
+              <div id="summary-stats" class="summary-stats"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Architecture diagram -->
+        <section id="sec-diagram" class="report-section" aria-labelledby="diagram-heading">
+          <h2 id="diagram-heading" class="section-title">Architecture Overview</h2>
+          <p class="section-subtitle">Click a node to jump to its component card</p>
+          <div class="diagram-shell" id="diagram-shell">
+            <div id="diagram-zoom-controls" class="zoom-controls" aria-label="Diagram zoom controls">
+              <button onclick="diagramZoom(0.25)" aria-label="Zoom in">+</button>
+              <button onclick="diagramZoom(-0.25)" aria-label="Zoom out">−</button>
+              <button onclick="diagramReset()" aria-label="Reset zoom">Reset</button>
+            </div>
+            <div id="diagram-viewport" class="diagram-viewport">
+              <div id="diagram-content" class="diagram-content">
+                <div class="mermaid" id="arch-diagram"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Components -->
+        <section id="sec-components" class="report-section" aria-labelledby="comp-heading">
+          <h2 id="comp-heading" class="section-title">Component Documentation</h2>
+          <p class="section-subtitle" id="comp-count-label"></p>
+          <div id="components-list"></div>
+        </section>
+
+        <!-- Connections -->
+        <section id="sec-connections" class="report-section" aria-labelledby="conn-heading">
+          <h2 id="conn-heading" class="section-title">Connection Matrix</h2>
+          <p class="section-subtitle">Top-level signal flows</p>
+          <div id="connections-table"></div>
+        </section>
+
+        <div class="report-footer">
+          Generated by SysExplain · <span id="footer-date"></span>
+        </div>
+      </div>
+    </main>
+  </div><!-- /app-body -->
+
+  <!-- Sidebar backdrop (mobile slide-over) -->
+  <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" aria-hidden="true"></div>
+
+  <!-- CHAT PANEL -->
+  <aside id="chat-panel" aria-label="AI Chat" aria-hidden="true">
+    <div class="chat-header">
+        <div class="chat-avatar-mark" aria-hidden="true">AI</div>
+      <div>
+        <div class="chat-header-title">Model Assistant</div>
+        <div id="chat-provider-label" class="chat-header-sub">GPT-4o</div>
+      </div>
+      <button class="icon-btn" onclick="toggleChat()" aria-label="Close chat panel">×</button>
+    </div>
+    <div id="chat-messages" aria-live="polite" aria-label="Chat messages"></div>
+    <div id="chat-suggestions" class="chat-suggestions"></div>
+    <div id="chat-error" class="chat-error" role="alert" aria-live="assertive"></div>
+    <div class="chat-input-bar">
+      <textarea id="chat-input" rows="1" placeholder="Ask about the model…"
+                aria-label="Chat message"
+                onkeydown="onChatKey(event)" oninput="autoResize(this)"></textarea>
+      <button id="send-btn" class="send-btn" onclick="sendChat()" aria-label="Send message">Send</button>
+    </div>
+  </aside>
+
+</div><!-- /app -->
+
+<!-- Toast notifications -->
+<div id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+<!-- Confirm dialog -->
+<div id="modal-confirm" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Confirm action" hidden>
+  <div class="modal-box" style="max-width:380px">
+    <div class="modal-header">
+      <h2>Confirm</h2>
+    </div>
+    <div class="modal-body">
+      <p id="confirm-msg" style="color:var(--text);margin:0"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('modal-confirm')">Cancel</button>
+      <button class="btn-danger" id="confirm-ok-btn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Preload for Playwright PDF mode
+  window.__PRELOAD_MODEL_ID   = null;
+  window.__PRELOAD_MODEL_JSON = null;
+  // Print scope filter (passed by /api/report/<id> route if query param ?exclude=... is set)
+  window.__PRINT_EXCLUDED = {{ print_excluded_sections | tojson }};
+</script>
+<script src="/static/app.js"></script>
+<script>
+  // Apply print-excluded class to sections on report page load
+  if (window.__PRINT_EXCLUDED && window.__PRINT_EXCLUDED.length > 0) {
+    window.__PRINT_EXCLUDED.forEach(secId => {
+      const el = document.getElementById(secId);
+      if (el) el.classList.add('print-excluded');
+    });
+  }
+</script>
+</body>
+</html>

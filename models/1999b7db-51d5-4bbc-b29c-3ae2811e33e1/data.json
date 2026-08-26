@@ -1,0 +1,285 @@
+{
+  "model_name": "AutonomousDrivingSystem",
+  "description": "SAE Level 3 autonomous driving platform — ISO 26262 ASIL assignments across perception, planning, control and safety subsystems.",
+  "architecture": {
+    "components": [
+      {
+        "name": "PerceptionSubsystem",
+        "type": "composite",
+        "description": "Fuses camera, LiDAR and radar data into a real-time 360 environment model. Handles object detection, lane estimation and free-space segmentation.",
+        "asil": "ASIL-D",
+        "ports": [
+          {
+            "name": "CameraData_In",
+            "direction": "in",
+            "type": "VideoStream"
+          },
+          {
+            "name": "LiDAR_In",
+            "direction": "in",
+            "type": "PointCloud"
+          },
+          {
+            "name": "EnvironmentModel_Out",
+            "direction": "out",
+            "type": "SceneRepresentation"
+          }
+        ],
+        "sub_architecture": {
+          "components": [
+            {
+              "name": "CameraProcessor",
+              "type": "leaf",
+              "description": "CNN-based object and lane detection on camera feeds.",
+              "asil": "ASIL-D",
+              "ports": []
+            },
+            {
+              "name": "LiDARProcessor",
+              "type": "leaf",
+              "description": "Point-cloud processing for 3D obstacle localisation.",
+              "asil": "ASIL-C",
+              "ports": []
+            },
+            {
+              "name": "SensorFusionEngine",
+              "type": "leaf",
+              "description": "Kalman-filter fusion of all sensor tracks into a unified world model.",
+              "asil": "ASIL-D",
+              "ports": []
+            }
+          ],
+          "connections": [
+            {
+              "source_component": "CameraProcessor",
+              "source_port": "Detections_Out",
+              "destination_component": "SensorFusionEngine",
+              "destination_port": "CamTracks_In"
+            },
+            {
+              "source_component": "LiDARProcessor",
+              "source_port": "Obstacles_Out",
+              "destination_component": "SensorFusionEngine",
+              "destination_port": "LiDARTracks_In"
+            }
+          ]
+        }
+      },
+      {
+        "name": "PathPlanningSubsystem",
+        "type": "composite",
+        "description": "Generates a collision-free comfort-optimal trajectory from current pose to goal, accounting for traffic rules and dynamic obstacles.",
+        "asil": "ASIL-C",
+        "ports": [
+          {
+            "name": "EnvironmentModel_In",
+            "direction": "in",
+            "type": "SceneRepresentation"
+          },
+          {
+            "name": "VehiclePose_In",
+            "direction": "in",
+            "type": "Pose6DOF"
+          },
+          {
+            "name": "Trajectory_Out",
+            "direction": "out",
+            "type": "TrajectoryArray"
+          }
+        ],
+        "sub_architecture": {
+          "components": [
+            {
+              "name": "BehaviourPlanner",
+              "type": "leaf",
+              "description": "High-level decisions: lane changes, yielding, merging.",
+              "asil": "ASIL-C",
+              "ports": []
+            },
+            {
+              "name": "MotionPlanner",
+              "type": "leaf",
+              "description": "Smooth polynomial trajectory segments respecting kinematic constraints.",
+              "asil": "ASIL-C",
+              "ports": []
+            }
+          ],
+          "connections": [
+            {
+              "source_component": "BehaviourPlanner",
+              "source_port": "Manoeuvre_Out",
+              "destination_component": "MotionPlanner",
+              "destination_port": "Manoeuvre_In"
+            }
+          ]
+        }
+      },
+      {
+        "name": "VehicleControlSubsystem",
+        "type": "composite",
+        "description": "Tracks planned trajectory via MPC-based lateral and longitudinal controllers outputting steering, throttle and brake commands.",
+        "asil": "ASIL-D",
+        "ports": [
+          {
+            "name": "Trajectory_In",
+            "direction": "in",
+            "type": "TrajectoryArray"
+          },
+          {
+            "name": "SteerCmd_Out",
+            "direction": "out",
+            "type": "NmTorque"
+          },
+          {
+            "name": "BrakeCmd_Out",
+            "direction": "out",
+            "type": "Percent"
+          }
+        ],
+        "sub_architecture": {
+          "components": [
+            {
+              "name": "LateralController",
+              "type": "leaf",
+              "description": "Model Predictive Controller for steering angle tracking.",
+              "asil": "ASIL-D",
+              "ports": []
+            },
+            {
+              "name": "LongitudinalController",
+              "type": "leaf",
+              "description": "PID-based speed controller driving throttle and brake.",
+              "asil": "ASIL-D",
+              "ports": []
+            }
+          ],
+          "connections": []
+        }
+      },
+      {
+        "name": "SafetyMonitor",
+        "type": "leaf",
+        "description": "Validates system health and actuator plausibility. Triggers safe-state transitions and minimum-risk manoeuvres on any fault.",
+        "asil": "ASIL-D",
+        "ports": [
+          {
+            "name": "SystemHealth_In",
+            "direction": "in",
+            "type": "HealthSignals"
+          },
+          {
+            "name": "SafeState_Out",
+            "direction": "out",
+            "type": "SafeStateCmd"
+          }
+        ]
+      },
+      {
+        "name": "LocalisationSubsystem",
+        "type": "composite",
+        "description": "Centimetre-accurate ego-pose by fusing GNSS, IMU and HD-map landmark matching via an Extended Kalman Filter.",
+        "asil": "ASIL-B",
+        "ports": [
+          {
+            "name": "GNSS_In",
+            "direction": "in",
+            "type": "GNSSFix"
+          },
+          {
+            "name": "IMU_In",
+            "direction": "in",
+            "type": "ImuData"
+          },
+          {
+            "name": "VehiclePose_Out",
+            "direction": "out",
+            "type": "Pose6DOF"
+          }
+        ],
+        "sub_architecture": {
+          "components": [
+            {
+              "name": "EKFLocaliser",
+              "type": "leaf",
+              "description": "Extended Kalman Filter combining GNSS and IMU measurements.",
+              "asil": "ASIL-B",
+              "ports": []
+            },
+            {
+              "name": "HDMapMatcher",
+              "type": "leaf",
+              "description": "Correlates LiDAR scans with HD-map landmarks for drift correction.",
+              "asil": "ASIL-A",
+              "ports": []
+            }
+          ],
+          "connections": [
+            {
+              "source_component": "EKFLocaliser",
+              "source_port": "PoseEstimate_Out",
+              "destination_component": "HDMapMatcher",
+              "destination_port": "InitialPose_In"
+            }
+          ]
+        }
+      },
+      {
+        "name": "V2XCommunicationUnit",
+        "type": "leaf",
+        "description": "Vehicle-to-Everything communication over DSRC/C-V2X. Receives infrastructure alerts, traffic signal phase and cooperative awareness messages.",
+        "asil": "ASIL-A",
+        "ports": [
+          {
+            "name": "V2X_In",
+            "direction": "in",
+            "type": "DSRC_CAM"
+          },
+          {
+            "name": "TrafficInfo_Out",
+            "direction": "out",
+            "type": "TrafficSignalData"
+          }
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "source_component": "PerceptionSubsystem",
+        "source_port": "EnvironmentModel_Out",
+        "destination_component": "PathPlanningSubsystem",
+        "destination_port": "EnvironmentModel_In"
+      },
+      {
+        "source_component": "LocalisationSubsystem",
+        "source_port": "VehiclePose_Out",
+        "destination_component": "PathPlanningSubsystem",
+        "destination_port": "VehiclePose_In"
+      },
+      {
+        "source_component": "V2XCommunicationUnit",
+        "source_port": "TrafficInfo_Out",
+        "destination_component": "PathPlanningSubsystem",
+        "destination_port": "RouteGoal_In"
+      },
+      {
+        "source_component": "PathPlanningSubsystem",
+        "source_port": "Trajectory_Out",
+        "destination_component": "VehicleControlSubsystem",
+        "destination_port": "Trajectory_In"
+      },
+      {
+        "source_component": "LocalisationSubsystem",
+        "source_port": "VehiclePose_Out",
+        "destination_component": "VehicleControlSubsystem",
+        "destination_port": "VehicleState_In"
+      },
+      {
+        "source_component": "SafetyMonitor",
+        "source_port": "SafeState_Out",
+        "destination_component": "VehicleControlSubsystem",
+        "destination_port": "Trajectory_In"
+      }
+    ]
+  },
+  "generated_at": "2026-08-26 19:57:19"
+}
