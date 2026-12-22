@@ -392,7 +392,11 @@ ANTHROPIC_MODEL=claude-opus-4-5
 5. Open a Pull Request
 
 ---
+## Author
 
+Pradheepa Ramasundaram [LinkedIn](https://www.linkedin.com/in/pradheepa-ramasundaram/)
+
+---
 <p align="center">
   <img src="static/images/SysExplain_Logo.png" alt="SysExplain Logo" width="60"/>
   <br/>
